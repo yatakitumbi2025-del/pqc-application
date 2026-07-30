@@ -35,7 +35,7 @@
       "backward compatibility",
       "downgrade"
     ],
-    "description_for_router": "How do I enable hybrid post-quantum key exchange in nginx? Which TLS group should I configure for X25519MLKEM768? How do I plan a migration from RSA certificates to ML-DSA? What is harvest now decrypt later and how urgent is it for my system? How do I inventory everywhere my application uses RSA and ECDSA? What breaks when signatures grow from 64 bytes to 3300 bytes? Should I deploy hybrid or pure post-quantum in production? How do I roll this out without breaking older clients? What do I tell a client asking if we are quantum-safe?"
+    "description_for_router": "How do I enable hybrid post-quantum key exchange in nginx? Which TLS group should I configure for X25519MLKEM768? How do I plan a migration from RSA certificates to ML-DSA? What is harvest now decrypt later and how urgent is it for my system? How do I inventory everywhere my application uses RSA and ECDSA? What breaks when signatures grow from 64 bytes to 3300 bytes? Should I deploy hybrid or pure post-quantum in production? How do I roll this out without breaking older clients? What do I tell a client asking if we are quantum-safe? Do we need pure ML-KEM or is hybrid enough for our traffic? Which option should we choose for production and what does it cost us? Is hybrid worth the overhead on our servers? We are deciding between hybrid and pure post-quantum for our deployment."
   },
   "files": {
     "prompt": "prompt.md",
@@ -48,5 +48,5 @@
   },
   "tools": [],
   "created": "2026-07-29",
-  "updated": "2026-07-29"
+  "updated": "2026-07-30"
 }
