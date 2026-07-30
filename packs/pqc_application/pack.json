@@ -5,8 +5,8 @@
   "description": "Deploying post-quantum cryptography in real systems: hybrid TLS configuration, certificate and protocol migration, inventory, and rollout planning.",
   "author": "your-name",
   "license": "MIT",
-  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
-  "embedding_dimension": 384,
+  "embedding_model": "jina-embeddings-v3",
+  "embedding_dimension": 512,
   "routing": {
     "keywords": [
       "tls",
