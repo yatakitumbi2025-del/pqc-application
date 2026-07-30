@@ -20,7 +20,7 @@
         "operations"
       ],
       "size_bytes": 17605,
-      "manifest": "packs/programming/pack.json"
+      "manifest": "packs/pqc_application/pack.json"
     }
   ]
 }
