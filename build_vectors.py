@@ -19,14 +19,14 @@ import json
 import glob
 
 # Make embed.py (which lives in the core folder) importable from here.
-CORE_DIR = os.path.expanduser("~/modular-ai-core")
+CORE_DIR = os.path.expanduser("~/pqc-assistant")
 sys.path.insert(0, CORE_DIR)
 
 try:
     import embed
 except ImportError:
     print(f"Could not import embed.py from {CORE_DIR}")
-    print("Make sure embed.py is in your ~/modular-ai-core folder.")
+    print("Make sure embed.py is in your ~/pqc-assistant folder.")
     sys.exit(1)
 
 
