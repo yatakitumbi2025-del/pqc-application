@@ -1,0 +1,39 @@
+{
+  "id": "pqc_implementation",
+  "name": "PQC Implementation",
+  "version": "0.1.0",
+  "description": "Writing post-quantum cryptography code against real libraries: liboqs-python KEM and signature APIs, mechanism names, and working examples.",
+  "author": "your-name",
+  "license": "MIT",
+  "embedding_model": "jina-embeddings-v3",
+  "embedding_dimension": 512,
+  "routing": {
+    "keywords": [
+      "liboqs",
+      "oqs",
+      "python",
+      "code example",
+      "snippet",
+      "generate_keypair",
+      "encap_secret",
+      "decap_secret",
+      "KeyEncapsulation",
+      "Signature",
+      "library",
+      "api",
+      "import",
+      "script",
+      "implement"
+    ],
+    "description_for_router": "How do I do a Kyber key exchange in Python? Show me a liboqs code example. How do I call ML-KEM from Python? What does generate_keypair return in liboqs-python? Which oqs method encapsulates a shared secret? Why does decap_secret fail in my script? How do I sign with ML-DSA in code? How do I check which KEM mechanisms my liboqs build has enabled? Show me working post-quantum code."
+  },
+  "files": {
+    "prompt": "prompt.md",
+    "examples": "examples.md",
+    "knowledge": [],
+    "vectors": "vectors.json"
+  },
+  "tools": [],
+  "created": "2026-07-30",
+  "updated": "2026-07-30"
+}

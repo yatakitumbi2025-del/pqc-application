@@ -1,0 +1,6 @@
+{
+  "pack": "pqc_implementation",
+  "embedding_model": "jina-embeddings-v3",
+  "dimension": 512,
+  "chunks": []
+}

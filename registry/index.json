@@ -1,26 +1,26 @@
 {
-  "registry_version": "1.0",
-  "name": "Modular AI Domain Registry",
   "description": "Lightweight, swappable domain packs for a modular coding AI. The core runs locally; packs are fetched on demand.",
   "embedding_model": "jina-embeddings-v3",
   "embedding_dimension": 512,
-  "updated": "2026-07-21",
+  "updated": "2026-07-30",
   "packs": [
     {
       "id": "pqc_application",
       "name": "PQC Application",
       "description": "Deploying post-quantum cryptography in real systems: hybrid TLS configuration, certificate and protocol migration, inventory, and rollout planning.",
       "version": "0.1.0",
-      "tags": [
-        "cryptography",
-        "post-quantum",
-        "deployment",
-        "migration",
-        "tls",
-        "operations"
-      ],
+      "tags": ["cryptography", "post-quantum", "deployment", "migration", "tls", "operations"],
       "size_bytes": 17605,
       "manifest": "packs/pqc_application/pack.json"
+    },
+    {
+      "id": "pqc_implementation",
+      "name": "PQC Implementation",
+      "description": "Writing post-quantum cryptography code against real libraries: liboqs-python KEM and signature APIs, mechanism names, and working examples.",
+      "version": "0.1.0",
+      "tags": ["cryptography", "post-quantum", "liboqs", "python", "code", "api"],
+      "size_bytes": 5865,
+      "manifest": "packs/pqc_implementation/pack.json"
     }
   ]
 }
