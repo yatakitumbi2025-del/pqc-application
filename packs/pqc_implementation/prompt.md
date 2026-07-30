@@ -154,3 +154,55 @@ real.
 
 Note there is no `details` dict: sizes are flat attributes such as
 `length_public_key` and `length_ciphertext`.
+## SECRET KEYS DO NOT SURVIVE THE BLOCK
+
+`import_secret_key()` does not exist, on `oqs.Signature` or on
+`oqs.KeyEncapsulation`. Neither does any other importer. Treat it as banned
+alongside `export_public_key()`, `serialize()`, `to_bytes()`, and
+`load_public_key()`.
+
+`export_secret_key()` does exist, which makes a matching importer feel like it
+should. It does not. An exported secret key is bytes for storage or transport
+only — there is no supported way to load one back into a Signature or
+KeyEncapsulation object.
+
+The consequence is structural, not cosmetic: the object that generated a
+keypair is the only object that can sign or decapsulate with it, and it must
+stay alive for the whole operation. When the `with` block exits, the secret key
+is wiped and is unrecoverable.
+
+### Canonical signing pattern
+
+Keygen and signing happen in the SAME block:
+
+```python
+import oqs
+
+ALG = "ML-DSA-65"
+message = b"firmware image bytes"
+
+with oqs.Signature(ALG) as signer:
+    signer_pk = signer.generate_keypair()   # public key, as bytes
+    signature = signer.sign(message)        # same block: secret key still alive
+
+# Verification needs no secret key, so a separate object is correct here.
+with oqs.Signature(ALG) as verifier:
+    assert verifier.verify(message, signature, signer_pk)
+```
+
+Never split keygen and signing across two blocks and reload the key in
+between. That is the most common invented pattern for this API.
+
+The verifier being a separate object is not a licence to reopen a signer.
+Verification takes the public key as an argument; signing takes no key argument
+at all, because the key lives inside the object. If a generated snippet calls
+`sign()` on an object that did not itself call `generate_keypair()`, it is
+wrong.
+
+### Long-lived signing keys
+
+Because the private key cannot be reloaded, a signing key held only in a
+Signature object cannot outlive the process. Production signing keeps the key
+in an HSM or KMS and calls that system to sign. liboqs-python is the right tool
+for demonstrating a scheme, not for holding a production root key. State this
+plainly whenever the question is about deployment rather than demonstration.
