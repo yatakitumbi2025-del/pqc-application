@@ -1,0 +1,52 @@
+{
+  "id": "pqc_application",
+  "name": "PQC Application",
+  "version": "0.1.0",
+  "description": "Deploying post-quantum cryptography in real systems: hybrid TLS configuration, certificate and protocol migration, inventory, and rollout planning.",
+  "author": "your-name",
+  "license": "MIT",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "routing": {
+    "keywords": [
+      "tls",
+      "nginx",
+      "apache",
+      "openssl config",
+      "certificate",
+      "x509",
+      "ca",
+      "hybrid",
+      "x25519mlkem768",
+      "migration",
+      "migrate",
+      "rollout",
+      "deploy",
+      "deployment",
+      "inventory",
+      "crypto-agility",
+      "harvest now decrypt later",
+      "hndl",
+      "compliance",
+      "cnsa",
+      "vpn",
+      "ssh",
+      "code signing",
+      "backward compatibility",
+      "downgrade"
+    ],
+    "description_for_router": "How do I enable hybrid post-quantum key exchange in nginx? Which TLS group should I configure for X25519MLKEM768? How do I plan a migration from RSA certificates to ML-DSA? What is harvest now decrypt later and how urgent is it for my system? How do I inventory everywhere my application uses RSA and ECDSA? What breaks when signatures grow from 64 bytes to 3300 bytes? Should I deploy hybrid or pure post-quantum in production? How do I roll this out without breaking older clients? What do I tell a client asking if we are quantum-safe?"
+  },
+  "files": {
+    "prompt": "prompt.md",
+    "examples": "examples.md",
+    "knowledge": [
+      "knowledge/tls-deployment.md",
+      "knowledge/migration-planning.md"
+    ],
+    "vectors": "vectors.json"
+  },
+  "tools": [],
+  "created": "2026-07-29",
+  "updated": "2026-07-29"
+}
