@@ -28,3 +28,30 @@ syntax.
 
 **Q: Should we deploy hybrid or pure ML-KEM in production?**
 A deployment tradeoff, not an API question. Say so and stop.
+## Working ML-KEM key exchange in Python (liboqs-python)
+
+Copy this exactly. It is tested and runs as written.
+
+import oqs
+
+# Valid names only: ML-KEM-512, ML-KEM-768, ML-KEM-1024
+# "Kyber-512", "Kyber768", "Kyber512_90s" are NOT valid and raise an error.
+ALG = "ML-KEM-768"
+
+with oqs.KeyEncapsulation(ALG) as bob:
+    pk = bob.generate_keypair()      # returns public key only, not a tuple
+    with oqs.KeyEncapsulation(ALG) as alice:
+        ct, ss_a = alice.encap_secret(pk)
+    ss_b = bob.decap_secret(ct)      # takes ciphertext only; sk is held internally
+
+assert ss_a == ss_b
+print(ALG, "pk", len(pk), "ct", len(ct), "ss", len(ss_a))
+
+Measured output: pk 1184, ct 1088, ss 32 for ML-KEM-768.
+Matches FIPS 203.
+
+These forms are wrong and will fail:
+  alg = "Kyber-512"            -> use "ML-KEM-512"
+  bob_pk, bob_sk = generate_keypair()  -> returns pk only
+  decap_secret(ct, bob_sk)     -> decap_secret(ct)
+  liboqs.KEM(...) / liboqs.OQS() / cleanup()  -> do not exist

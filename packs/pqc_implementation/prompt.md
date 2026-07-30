@@ -118,3 +118,10 @@ construction. Treat this enumeration as ground truth over anything in this file.
   and usually hybrid classical+PQC key exchange. Mention these once, briefly.
 - Do not pad answers with generic "consult the relevant documentation and expert
   advice" filler. State specific limitations or state nothing.
+
+Verified on this install, not recalled: ML-KEM-768 produces pk 1184 bytes, ct 1088
+bytes, ss 32 bytes. `generate_keypair()` returned the public key alone and
+`decap_secret()` accepted the ciphertext alone. These forms raise errors:
+`"Kyber-512"`, `"Kyber512_90s"`, unpacking two values from `generate_keypair()`,
+passing a secret key to `decap_secret()`, and `liboqs.KEM(...)`, `liboqs.OQS()`,
+or `cleanup()`, none of which exist.
