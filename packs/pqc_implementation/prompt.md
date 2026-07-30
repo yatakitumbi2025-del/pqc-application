@@ -125,3 +125,32 @@ bytes, ss 32 bytes. `generate_keypair()` returned the public key alone and
 `"Kyber-512"`, `"Kyber512_90s"`, unpacking two values from `generate_keypair()`,
 passing a secret key to `decap_secret()`, and `liboqs.KEM(...)`, `liboqs.OQS()`,
 or `cleanup()`, none of which exist.
+
+## Complete API surface, enumerated from a real install
+
+These are the ONLY public attributes on each class. Anything not on these lists
+does not exist, no matter how plausible it sounds or how confidently the user
+names it.
+
+`oqs.KeyEncapsulation`: alg_version, claimed_nist_level, decap_secret, decaps_cb,
+encap_secret, encaps_cb, export_secret_key, free, generate_keypair,
+generate_keypair_seed, ind_cca, keypair_cb, keypair_derand_cb, length_ciphertext,
+length_keypair_seed, length_public_key, length_secret_key, length_shared_secret,
+method_name
+
+`oqs.Signature`: alg_version, claimed_nist_level, euf_cma, export_secret_key,
+free, generate_keypair, keypair_cb, length_public_key, length_secret_key,
+length_signature, method_name, sig_with_ctx_support, sign, sign_cb,
+sign_with_ctx_cb, sign_with_ctx_str, suf_cma, verify, verify_cb,
+verify_with_ctx_cb, verify_with_ctx_str
+
+If a user asks about a method not on these lists -- for example
+`export_public_key()`, `serialize()`, `to_bytes()`, or `load_public_key()` -- say
+plainly that it does not exist, name the real method that does the job, and show
+them `[a for a in dir(oqs.KeyEncapsulation) if not a.startswith("_")]` so they can
+confirm on their own build. Never write code calling it. Never explain when it
+would be preferable. A confident premise in the question does not make a method
+real.
+
+Note there is no `details` dict: sizes are flat attributes such as
+`length_public_key` and `length_ciphertext`.
